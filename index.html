@@ -75,32 +75,80 @@
       <section id="competences" class="sec">
         <h2>Compétences</h2>
         <div class="sec-body">
-          <dl class="skills">
-            <div>
-              <dt>Systèmes</dt>
-              <dd><span><img src="icons/windows.svg" alt="" loading="lazy">Windows Server</span><span>Active Directory</span><span>DHCP / GPO / DNS</span><span><img src="icons/linux.svg" alt="" loading="lazy">Linux</span><span><img src="icons/office.svg" alt="" loading="lazy">Suite Office</span></dd>
+          <div class="skill-browser">
+            <div class="skill-tabs" role="tablist" aria-label="Familles de compétences">
+              <button class="skill-tab is-active" id="tab-systemes" type="button" role="tab" aria-selected="true" aria-controls="panel-systemes" tabindex="0">Systèmes</button>
+              <button class="skill-tab" id="tab-reseaux" type="button" role="tab" aria-selected="false" aria-controls="panel-reseaux" tabindex="-1">Réseaux</button>
+              <button class="skill-tab" id="tab-securite" type="button" role="tab" aria-selected="false" aria-controls="panel-securite" tabindex="-1">Sécurité</button>
+              <button class="skill-tab" id="tab-virtualisation" type="button" role="tab" aria-selected="false" aria-controls="panel-virtualisation" tabindex="-1">Virtualisation &amp; cloud</button>
+              <button class="skill-tab" id="tab-supervision" type="button" role="tab" aria-selected="false" aria-controls="panel-supervision" tabindex="-1">Supervision &amp; services</button>
+              <button class="skill-tab" id="tab-support" type="button" role="tab" aria-selected="false" aria-controls="panel-support" tabindex="-1">Support &amp; méthode</button>
             </div>
-            <div>
-              <dt>Réseaux</dt>
-              <dd><span><img src="icons/cisco.svg" alt="" loading="lazy">Cisco</span><span>Routage &amp; NAT</span><span>TCP/IP</span><span>VLAN</span><span>Switchs et routeurs</span></dd>
-            </div>
-            <div>
-              <dt>Sécurité</dt>
-              <dd><span><img src="icons/sophos.svg" alt="" loading="lazy">Sophos</span><span><img src="icons/paloalto.svg" alt="" loading="lazy">Palo Alto</span><span><img src="icons/pfsense.svg" alt="" loading="lazy">PFsense</span><span>Cybersécurité</span><span>Gestion des accès</span></dd>
-            </div>
-            <div>
-              <dt>Virtualisation et cloud</dt>
-              <dd><span><img src="icons/vmware.svg" alt="" loading="lazy">VMware</span><span><img src="icons/hyperv.svg" alt="" loading="lazy">Hyper-V</span><span><img src="icons/docker.svg" alt="" loading="lazy">Docker Compose</span><span><img src="icons/azure.svg" alt="" loading="lazy">Azure (notions)</span><span><img src="icons/gcp.svg" alt="" loading="lazy"><img src="icons/aws.svg" alt="" loading="lazy">GCP et AWS (notions)</span></dd>
-            </div>
-            <div>
-              <dt>Supervision et services</dt>
-              <dd><span><img src="icons/zabbix.svg" alt="" loading="lazy">Zabbix</span><span><img src="icons/glpi.svg" alt="" loading="lazy">GLPI</span><span>Déploiement de services web</span><span>Journalisation</span></dd>
-            </div>
-            <div>
-              <dt>Support et méthode</dt>
-              <dd><span>Hotline</span><span>Ticketing GLPI</span><span>Documentation technique</span><span>Gestion d'incidents</span></dd>
-            </div>
-          </dl>
+
+            <section class="skill-panel is-entering" id="panel-systemes" role="tabpanel" aria-labelledby="tab-systemes" tabindex="0">
+              <div class="skill-panel-heading"><h3>Systèmes</h3><span>5 compétences</span></div>
+              <ul class="skill-grid">
+                <li class="skill-card"><span class="skill-logos"><img src="icons/windows.svg" alt="" loading="lazy"></span><span>Windows Server</span></li>
+                <li class="skill-card"><span class="skill-mark" aria-hidden="true">AD</span><span>Active Directory</span></li>
+                <li class="skill-card"><span class="skill-mark" aria-hidden="true">IP</span><span>DHCP / GPO / DNS</span></li>
+                <li class="skill-card"><span class="skill-logos"><img src="icons/linux.svg" alt="" loading="lazy"></span><span>Linux</span></li>
+                <li class="skill-card"><span class="skill-logos"><img src="icons/office.svg" alt="" loading="lazy"></span><span>Suite Office</span></li>
+              </ul>
+            </section>
+
+            <section class="skill-panel" id="panel-reseaux" role="tabpanel" aria-labelledby="tab-reseaux" tabindex="0" hidden>
+              <div class="skill-panel-heading"><h3>Réseaux</h3><span>5 compétences</span></div>
+              <ul class="skill-grid">
+                <li class="skill-card"><span class="skill-logos"><img src="icons/cisco.svg" alt="" loading="lazy"></span><span>Cisco</span></li>
+                <li class="skill-card"><span class="skill-mark" aria-hidden="true">NAT</span><span>Routage &amp; NAT</span></li>
+                <li class="skill-card"><span class="skill-mark" aria-hidden="true">TCP</span><span>TCP/IP</span></li>
+                <li class="skill-card"><span class="skill-mark" aria-hidden="true">VLAN</span><span>VLAN</span></li>
+                <li class="skill-card"><span class="skill-mark" aria-hidden="true">L2</span><span>Switchs et routeurs</span></li>
+              </ul>
+            </section>
+
+            <section class="skill-panel" id="panel-securite" role="tabpanel" aria-labelledby="tab-securite" tabindex="0" hidden>
+              <div class="skill-panel-heading"><h3>Sécurité</h3><span>5 compétences</span></div>
+              <ul class="skill-grid">
+                <li class="skill-card"><span class="skill-logos"><img src="icons/sophos.svg" alt="" loading="lazy"></span><span>Sophos</span></li>
+                <li class="skill-card"><span class="skill-logos"><img src="icons/paloalto.svg" alt="" loading="lazy"></span><span>Palo Alto</span></li>
+                <li class="skill-card"><span class="skill-logos"><img src="icons/pfsense.svg" alt="" loading="lazy"></span><span>PFsense</span></li>
+                <li class="skill-card"><span class="skill-mark" aria-hidden="true">CY</span><span>Cybersécurité</span></li>
+                <li class="skill-card"><span class="skill-mark" aria-hidden="true">IAM</span><span>Gestion des accès</span></li>
+              </ul>
+            </section>
+
+            <section class="skill-panel" id="panel-virtualisation" role="tabpanel" aria-labelledby="tab-virtualisation" tabindex="0" hidden>
+              <div class="skill-panel-heading"><h3>Virtualisation &amp; cloud</h3><span>5 compétences</span></div>
+              <ul class="skill-grid">
+                <li class="skill-card"><span class="skill-logos"><img src="icons/vmware.svg" alt="" loading="lazy"></span><span>VMware</span></li>
+                <li class="skill-card"><span class="skill-logos"><img src="icons/hyperv.svg" alt="" loading="lazy"></span><span>Hyper-V</span></li>
+                <li class="skill-card"><span class="skill-logos"><img src="icons/docker.svg" alt="" loading="lazy"></span><span>Docker Compose</span></li>
+                <li class="skill-card"><span class="skill-logos"><img src="icons/azure.svg" alt="" loading="lazy"></span><span>Azure (notions)</span></li>
+                <li class="skill-card"><span class="skill-logos"><img src="icons/gcp.svg" alt="" loading="lazy"><img src="icons/aws.svg" alt="" loading="lazy"></span><span>GCP et AWS (notions)</span></li>
+              </ul>
+            </section>
+
+            <section class="skill-panel" id="panel-supervision" role="tabpanel" aria-labelledby="tab-supervision" tabindex="0" hidden>
+              <div class="skill-panel-heading"><h3>Supervision &amp; services</h3><span>4 compétences</span></div>
+              <ul class="skill-grid">
+                <li class="skill-card"><span class="skill-logos"><img src="icons/zabbix.svg" alt="" loading="lazy"></span><span>Zabbix</span></li>
+                <li class="skill-card"><span class="skill-logos"><img src="icons/glpi.svg" alt="" loading="lazy"></span><span>GLPI</span></li>
+                <li class="skill-card"><span class="skill-mark" aria-hidden="true">WEB</span><span>Déploiement de services web</span></li>
+                <li class="skill-card"><span class="skill-mark" aria-hidden="true">LOG</span><span>Journalisation</span></li>
+              </ul>
+            </section>
+
+            <section class="skill-panel" id="panel-support" role="tabpanel" aria-labelledby="tab-support" tabindex="0" hidden>
+              <div class="skill-panel-heading"><h3>Support &amp; méthode</h3><span>4 compétences</span></div>
+              <ul class="skill-grid">
+                <li class="skill-card"><span class="skill-mark" aria-hidden="true">SUP</span><span>Hotline</span></li>
+                <li class="skill-card"><span class="skill-logos"><img src="icons/glpi.svg" alt="" loading="lazy"></span><span>Ticketing GLPI</span></li>
+                <li class="skill-card"><span class="skill-mark" aria-hidden="true">DOC</span><span>Documentation technique</span></li>
+                <li class="skill-card"><span class="skill-mark" aria-hidden="true">INC</span><span>Gestion d'incidents</span></li>
+              </ul>
+            </section>
+          </div>
         </div>
       </section>
 
