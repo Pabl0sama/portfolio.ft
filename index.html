@@ -14,7 +14,7 @@
 <body>
 <div class="shell">
 
-  <!-- ============ BARRE LATÉRALE ============ -->
+  <!-- ============ BARRE DE NAVIGATION ============ -->
   <header class="side" id="top">
     <a href="#top" class="brand" aria-label="Retour en haut de page">
       <span class="brand-mark">TF</span>
@@ -38,6 +38,8 @@
       <p>Metz, France</p>
       <p><a href="mailto:tristanfeisthauer57@gmail.com">tristanfeisthauer57@gmail.com</a></p>
     </div>
+
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Activer le mode clair" aria-pressed="false">Clair</button>
   </header>
 
   <div class="main">
@@ -240,8 +242,6 @@
       <section id="contact" class="sec">
         <h2>Contact</h2>
         <div class="sec-body">
-          <p class="contact-lead">En recherche d'une alternance d'une durée de 2 ans dans les systèmes &amp; réseaux informatiques, dans le but de réaliser une 4ᵉ et 5ᵉ année.</p>
-
           <div class="contact-mail">
             <a href="mailto:tristanfeisthauer57@gmail.com" id="emailLink">tristanfeisthauer57@gmail.com</a>
             <button class="copy-btn" id="copyEmailBtn" type="button">Copier</button>
@@ -265,6 +265,7 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="theme.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
