@@ -29,7 +29,10 @@
       <h1>Infrastructure de supervision - GHT Moselle-Est</h1>
       <p>Document technique détaillant la conception et la mise en œuvre du projet de supervision Zabbix.</p>
     </div>
-    <a href="documentation-supervision.pdf" class="btn btn-solid btn-small" download>Télécharger le PDF</a>
+    <div class="doc-actions">
+      <button class="btn btn-line btn-small" id="openTopology" type="button">Schéma interactif</button>
+      <a href="documentation-supervision.pdf" class="btn btn-solid btn-small" download>Télécharger le PDF</a>
+    </div>
   </div>
 
   <div class="doc-viewer">
@@ -39,6 +42,82 @@
       <a href="documentation-supervision.pdf" class="btn btn-solid btn-small" download>Télécharger le PDF</a>
     </div>
   </div>
+
+  <dialog class="topology-dialog" id="topologyDialog" aria-labelledby="topologyTitle" aria-describedby="topologyIntro">
+    <div class="topology-dialog-head">
+      <div>
+        <p class="topology-eyebrow">Vue fonctionnelle</p>
+        <h2 id="topologyTitle">Schéma de supervision</h2>
+      </div>
+      <button class="topology-close" id="closeTopology" type="button" aria-label="Fermer le schéma">×</button>
+    </div>
+    <p class="topology-intro" id="topologyIntro">Choisis un composant pour voir son rôle. Le schéma reprend l’architecture présentée dans le document technique.</p>
+
+    <div class="topology-layout">
+      <div class="topology-architecture">
+        <section class="topology-hypervisor" aria-label="VLAN de supervision et hyperviseur physique">
+          <div class="topology-zone-head">
+            <div>
+              <span class="topology-zone-label">VLAN supervision n°699</span>
+              <span class="topology-zone-meta">Passerelle réseau · GW</span>
+            </div>
+            <span class="topology-host-label">Hyperviseur physique</span>
+          </div>
+          <div class="topology-vms" role="group" aria-label="Machines virtuelles de l’hyperviseur">
+            <button class="topology-node topology-vm is-active" type="button" aria-pressed="true" data-title="SRV-ZABBIX" data-description="Machine virtuelle Linux qui héberge le serveur Zabbix et son interface de supervision (Monitoring / Frontend).">
+              <img src="icons/linux.svg" alt="">
+              <span><small>Machine virtuelle Linux</small><strong>SRV-ZABBIX</strong><small>Monitoring / Frontend</small></span>
+            </button>
+            <button class="topology-node topology-vm" type="button" aria-pressed="false" data-title="ZABBIX-BDD" data-description="Machine virtuelle dédiée à la base de données Zabbix. Elle stocke les données et les met à disposition du serveur Zabbix.">
+              <svg class="topology-db-icon" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="10" rx="16" ry="6"/><path d="M8 10v27c0 3 7 6 16 6s16-3 16-6V10M8 19c0 3 7 6 16 6s16-3 16-6M8 28c0 3 7 6 16 6s16-3 16-6"/></svg>
+              <span><small>Machine virtuelle</small><strong>ZABBIX-BDD</strong><small>Base de données Zabbix</small></span>
+            </button>
+          </div>
+        </section>
+
+        <div class="topology-transfer" aria-hidden="true"><span>Remontée des métriques vers le serveur</span></div>
+
+        <button class="topology-node topology-proxy" type="button" aria-pressed="false" data-title="ZABBIX-PROXY" data-description="Le proxy Zabbix collecte les métriques des agents et des équipements supervisés, puis les transmet au serveur Zabbix.">
+          <img src="icons/linux.svg" alt="">
+          <span><small>Relais de supervision · Linux</small><strong>ZABBIX-PROXY</strong><small>Collecte et transmission des métriques</small></span>
+        </button>
+
+        <div class="topology-collection" aria-hidden="true"><span>Collecte des métriques · agents Zabbix / SNMP</span></div>
+
+        <section class="topology-target-zone" aria-label="Cibles de supervision">
+          <h3>Cibles de supervision</h3>
+          <p>Équipements suivis par le proxy Zabbix</p>
+          <div class="topology-targets" role="group" aria-label="Sélectionner une cible de supervision">
+            <span class="topology-target-branch" aria-hidden="true"></span>
+            <button class="topology-node topology-target" type="button" aria-pressed="false" data-title="Serveurs Windows" data-description="Les serveurs Windows sont supervisés à l’aide de l’agent Zabbix.">
+              <img src="icons/windows.svg" alt=""><strong>Serveurs Windows</strong><small>Agent Zabbix</small>
+            </button>
+            <button class="topology-node topology-target" type="button" aria-pressed="false" data-title="Serveurs Linux" data-description="Les serveurs Linux sont supervisés à l’aide de l’agent Zabbix.">
+              <img src="icons/linux.svg" alt=""><strong>Serveurs Linux</strong><small>Agent Zabbix</small>
+            </button>
+            <button class="topology-node topology-target" type="button" aria-pressed="false" data-title="Équipements réseau" data-description="Les switchs, routeurs et pare-feu sont supervisés avec SNMP.">
+              <img src="icons/switch-router.svg" alt=""><strong>Équipements réseau</strong><small>Switchs · routeurs · pare-feu · SNMP</small>
+            </button>
+            <button class="topology-node topology-target" type="button" aria-pressed="false" data-title="NAS" data-description="Le NAS fait partie des cibles supervisées par un agent Zabbix.">
+              <svg class="topology-db-icon" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="10" rx="16" ry="6"/><path d="M8 10v27c0 3 7 6 16 6s16-3 16-6V10M8 19c0 3 7 6 16 6s16-3 16-6M8 28c0 3 7 6 16 6s16-3 16-6"/></svg>
+              <strong>NAS</strong><small>Agent Zabbix</small>
+            </button>
+            <button class="topology-node topology-target" type="button" aria-pressed="false" data-title="Base Oracle" data-description="La base Oracle figure dans le périmètre des cibles de supervision du schéma. Le mode de collecte n’y est pas précisé.">
+              <svg class="topology-db-icon" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="10" rx="16" ry="6"/><path d="M8 10v27c0 3 7 6 16 6s16-3 16-6V10M8 19c0 3 7 6 16 6s16-3 16-6M8 28c0 3 7 6 16 6s16-3 16-6"/></svg>
+              <strong>Base Oracle</strong><small>Base de données</small>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <section class="topology-details" aria-live="polite" aria-atomic="true">
+        <span class="topology-detail-label">Élément sélectionné</span>
+        <h3 id="topologyDetailTitle">SRV-ZABBIX</h3>
+        <p id="topologyDetailText">Machine virtuelle Linux qui héberge le serveur Zabbix et son interface de supervision (Monitoring / Frontend).</p>
+      </section>
+    </div>
+    <p class="topology-caption">Vue fonctionnelle adaptée au schéma d’architecture fourni. L’adresse de la passerelle et les détails de collecte non indiqués ne sont pas inventés.</p>
+  </dialog>
 </main>
 
 <footer class="site-footer">
@@ -58,6 +137,36 @@
       .then(function (res) { if (!res.ok) showFallback(); })
       .catch(showFallback);
   })();
+
+  var topologyDialog = document.getElementById('topologyDialog');
+  var topologyNodes = document.querySelectorAll('.topology-node');
+  var topologyDetailTitle = document.getElementById('topologyDetailTitle');
+  var topologyDetailText = document.getElementById('topologyDetailText');
+
+  document.getElementById('openTopology').addEventListener('click', function () {
+    topologyDialog.showModal();
+  });
+
+  document.getElementById('closeTopology').addEventListener('click', function () {
+    topologyDialog.close();
+  });
+
+  topologyNodes.forEach(function (node) {
+    node.addEventListener('click', function () {
+      topologyNodes.forEach(function (item) {
+        var isActive = item === node;
+        item.classList.toggle('is-active', isActive);
+        item.setAttribute('aria-pressed', String(isActive));
+      });
+
+      topologyDetailTitle.textContent = node.getAttribute('data-title');
+      topologyDetailText.textContent = node.getAttribute('data-description');
+    });
+  });
+
+  topologyDialog.addEventListener('click', function (event) {
+    if (event.target === topologyDialog) topologyDialog.close();
+  });
 </script>
 </body>
 </html>
